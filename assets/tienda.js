@@ -120,7 +120,7 @@ async function blob(){if(location.protocol==='file:'){ring.style.setProperty('--
   const ctl=new AbortController();let dog=setTimeout(()=>ctl.abort(),20000);const r=await fetch(VIDEO_URL,{priority:'low',signal:ctl.signal});if(!r.ok)throw 0;const total=+r.headers.get('Content-Length')||VIDEO_BYTES,rd=r.body.getReader(),ch=[];let got=0,lr=0;
   for(;;){const{done,value}=await rd.read();if(done)break;clearTimeout(dog);dog=setTimeout(()=>ctl.abort(),20000);ch.push(value);got+=value.length;const f=Math.min(1,got/total),n=performance.now();if(n-lr>100||f===1){lr=n;ring.style.setProperty('--ld',Math.round(126*(1-f)))}}
   clearTimeout(dog);ring.style.setProperty('--ld',0);video.src=URL.createObjectURL(new Blob(ch,{type:'video/mp4'}));ready()}
-function pinta(src){return new Promise(r=>{const i=new Image();i.onload=()=>{poster.style.backgroundImage=`url('${src}')`;stage.classList.add('has-poster');r(true)};i.onerror=()=>r(false);i.src=src})}
+function pinta(src){return new Promise(r=>{const i=new Image();i.onload=()=>{poster.style.backgroundImage=`url('${src}')`;stage.classList.add('has-poster');r(true)};i.onerror=()=>{stage.classList.add('sin-foto');r(false)};i.src=src})}
 let init=false;function initHero(){if(init)return;init=true;let go=false;const start=()=>{if(go)return;go=true;blob().catch(fail)};pinta(POSTER).then(start);setTimeout(start,4000);
   const t0=performance.now();(function up(n){loadK=clamp((n-t0-150)/1100,0,1);captions(shown);if(loadK<1&&scrubOn)requestAnimationFrame(up);else loadK=1})(t0)}
 const GATES=['(max-width: 720px)','(orientation: portrait) and (max-width: 1024px)','(orientation: portrait) and (pointer: coarse)','(orientation: landscape) and (pointer: coarse) and (max-height: 560px)','(prefers-reduced-motion: reduce)'];
