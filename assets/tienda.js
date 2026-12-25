@@ -4,6 +4,8 @@
 const WHATSAPP='593992956456';
 const PRECIO_PLACA=6, PRECIO_CUENCO={'Pequeño':16,'Mediano':20,'Grande':25}, ENVIO=5, PLACAS_ENVIO_GRATIS=3;
 const COLORES={'Blanco':'#F6F7F9','Negro':'#1D1F24','Gris':'#8A9099','Azul':'#1F4FA8','Celeste':'#6CB8EC','Violeta':'#8B63C7','Rosado':'#F290B5','Rojo':'#D22F2A','Naranja':'#F57F20','Amarillo':'#F8C81C','Amarillo fluorescente':'#E3F53A','Verde claro':'#7CCB5C','Verde olivo':'#6B7338','Madera':'#B98351'};
+/* Colores disponibles solo para los cuencos (usan mucho mas material que una placa) */
+const COLORES_CUENCO=['Blanco','Negro','Gris','Azul','Rojo','Amarillo','Verde olivo'];
 /* Fotos reales: poner los archivos en assets/mascotas/ y anotarlos asi: {f:'max.jpg',t:'Max con su placa turquesa'} */
 const FOTOS=[{f:'placas-colores.jpg',t:'Placas reales en rojo, azul, naranja, lila y negro, con nombres en relieve'},{f:'placas-mesa.jpg',t:'Placas con los nombres Osa, Nena, Zeus, Dibu y Leo'},{f:'placas-argollas.jpg',t:'Pedido de placas de varios colores listo para entregar'}];
 const VIDEO_URL='assets/hero-scrub.mp4', VIDEO_BYTES=6712829, POSTER='assets/hero-poster.jpg', FINAL='assets/hero-final.jpg';
@@ -31,9 +33,9 @@ function placa(o,atras){
 const lum=h=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(parseInt(h.slice(1,3),16))+.7152*f(parseInt(h.slice(3,5),16))+.0722*f(parseInt(h.slice(5,7),16))};
 
 /* ---------- Muestras de color ---------- */
-function muestras(id,val,cb){const box=$('#sw-'+id),lab=$('#n-'+id);
+function muestras(id,val,cb,lista){const box=$('#sw-'+id),lab=$('#n-'+id);
   const pick=n=>{lab.textContent=n;[...box.children].forEach(b=>b.setAttribute('aria-pressed',b.title===n));cb(n)};
-  for(const n in COLORES){const b=document.createElement('button');b.type='button';b.title=n;b.setAttribute('aria-label',n);b.style.background=n==='Madera'?'repeating-linear-gradient(12deg,#B98351 0 5px,#9C6A3C 5px 7px)':COLORES[n];b.onclick=()=>pick(n);box.append(b)}
+  for(const n of lista||Object.keys(COLORES)){const b=document.createElement('button');b.type='button';b.title=n;b.setAttribute('aria-label',n);b.style.background=n==='Madera'?'repeating-linear-gradient(12deg,#B98351 0 5px,#9C6A3C 5px 7px)':COLORES[n];b.onclick=()=>pick(n);box.append(b)}
   pick(val)}
 
 /* ---------- El nombre de la mascota se usa en toda la pagina ---------- */
@@ -55,9 +57,9 @@ $$('[name=ps]').forEach(r=>r.onchange=()=>{P.s=r.value;$('#flip').style.setPrope
 $$('[data-q]').forEach(b=>b.onclick=()=>{P.q=Math.min(50,Math.max(1,P.q+ +b.dataset.q));pintar()});
 
 /* ---------- Cuenco ---------- */
-const C={n:'Luna',c1:'Celeste',c2:'Blanco',k:2,s:'Mediano'};let visor=null,cTocado=false;
+const C={n:'Luna',c1:'Azul',c2:'Blanco',k:2,s:'Mediano'};let visor=null,cTocado=false;
 function cuenco(){if(visor){const b=C.k===2?C.c2:C.c1;visor.set({c1:COLORES[C.c1],c2:COLORES[b],nc:C.k===2?COLORES[b]:shade(COLORES[C.c1],lum(COLORES[C.c1])>.4?-.12:.16),name:C.n||'Luna'})}$('#c-tot').textContent=usd(PRECIO_CUENCO[C.s])}
-muestras('b1',C.c1,n=>{C.c1=n;cuenco()});muestras('b2',C.c2,n=>{C.c2=n;cuenco()});
+muestras('b1',C.c1,n=>{C.c1=n;cuenco()},COLORES_CUENCO);muestras('b2',C.c2,n=>{C.c2=n;cuenco()},COLORES_CUENCO);
 $('#c-nombre').oninput=e=>{cTocado=true;C.n=e.target.value.trim();cuenco()};
 $$('[name=cn]').forEach(r=>r.onchange=()=>{C.k=+r.value;$('#fs-b2').hidden=C.k===1;cuenco()});
 $$('[name=cs]').forEach(r=>r.onchange=()=>{C.s=r.value;cuenco()});
