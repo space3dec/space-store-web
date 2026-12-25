@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Space Store | Placas 3D personalizadas para mascotas en Ecuador</title>
+<meta name="description" content="Placas de identificación en 3D con el nombre de tu mascota y tus teléfonos, desde $6. Cuencos personalizados con plato de acero. Envíos a todo Ecuador.">
+<meta name="theme-color" content="#14264A">
+<meta property="og:title" content="Space Store | Placas 3D para mascotas">
+<meta property="og:description" content="Escribe su nombre, elige los colores y mira la placa al instante.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://space-store-ec.vercel.app/assets/hero-final.jpg">
+<meta property="og:url" content="https://space-store-ec.vercel.app/">
+<link rel="icon" type="image/svg+xml" href="assets/simbolo.svg">
+<link rel="preload" href="assets/unbounded-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<nav class="nav" aria-label="Principal">
+  <a class="brand" href="#inicio" aria-label="Space Store, inicio"><img src="assets/logo-claro.svg" alt="" width="157" height="48"></a>
+  <div class="links"><a href="#placa">Placas</a><a href="#cuenco">Cuencos</a><a href="#envios">Envíos</a></div>
+  <a class="btn small" href="#pedido">Tu pedido <span class="count" id="count" aria-label="productos">0</span></a>
+</nav>
+
+<main id="main" tabindex="-1">
+<header class="hero" id="inicio">
+  <div class="stage">
+    <div class="drawn" aria-hidden="true">
+      <i class="sun"></i>
+      <svg class="hills" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice"><path d="M0 330 380 250 640 300 900 90 940 78 985 92 1240 280 1600 220V500H0Z" fill="#7F9CC2"/><path d="M820 158 900 90 940 78 985 92 1062 150 1010 138 975 168 940 134 905 172 870 146Z" fill="#F6FAFF"/><path d="M0 390C300 310 560 420 820 370S1330 330 1600 390V500H0Z" fill="#6E9A6B"/><path d="M0 440C340 390 700 470 1000 430S1420 420 1600 445V500H0Z" fill="#4F8157"/></svg>
+      <i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i>
+      <svg class="chute" viewBox="0 0 300 380"><g fill="none" stroke="#fff" stroke-width="2"><path d="M30 120 150 262M85 128 150 262M150 130V262M215 128 150 262M270 120 150 262"/></g><path d="M20 120C20 45 80 12 150 12S280 45 280 120Q255 104 228 124 190 106 150 126 110 106 72 124 45 104 20 120Z" fill="#F5F9FF"/><path d="M72 124C74 60 105 20 150 12 120 40 110 80 110 114 95 110 84 114 72 124ZM228 124C226 60 195 20 150 12 180 40 190 80 190 114 205 110 216 114 228 124Z" fill="#5B9BE0"/><g fill="#E94F3D"><circle cx="150" cy="272" r="13"/><circle cx="88" cy="296" r="24"/><circle cx="88" cy="334" r="24"/><circle cx="212" cy="296" r="24"/><circle cx="212" cy="334" r="24"/><rect x="88" y="286" width="124" height="58"/></g><circle cx="150" cy="270" r="5" fill="#C7D9EE"/><g fill="#fff"><ellipse cx="212" cy="336" rx="8" ry="7"/><circle cx="201" cy="326" r="3.500"/><circle cx="208" cy="320" r="3.500"/><circle cx="217" cy="320" r="3.500"/><circle cx="224" cy="326" r="3.500"/></g></svg>
+    </div>
+    <div class="poster" aria-hidden="true"></div>
+    <video id="hero" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <div class="band l" data-a="0" data-b=".23"><h1>Algo pequeño viene en camino.</h1><p>Placas 3D con el nombre de tu perro o gato y tus teléfonos.</p><p class="acts"><a class="btn" href="#placa">Arma su placa, $6</a></p></div>
+    <div class="band r" data-a=".27" data-b=".48"><h2>Lleva su nombre.</h2><p>En relieve, para leerlo de un vistazo.</p></div>
+    <div class="band l" data-a=".52" data-b=".73"><h2>Y tus números atrás.</h2><p>Quien lo encuentre sabrá a quién llamar.</p></div>
+    <div class="band l" data-a=".78" data-b="1.01" style="width:min(350px,27vw)"><h2>Porque en casa alguien lo espera.</h2><p>Hecha a medida, en los colores que tú elijas.</p><p class="acts"><a class="btn" href="#placa">Arma su placa</a></p></div>
+
+    <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/></svg>
+    <span class="cue" aria-hidden="true">Baja con ella</span>
+  </div>
+  <div class="still"><div><p class="h1">Porque en casa alguien lo espera.</p><p>Placas 3D con el nombre de tu perro o gato y tus teléfonos.</p><p class="acts"><a class="btn" href="#placa">Arma su placa, $6</a></p></div></div>
+</header>
+
+<section class="builder" id="placa" aria-labelledby="h-placa">
+  <div class="wrap two">
+    <div class="show">
+      <div class="flip" id="flip"><div class="face front" id="front"></div><div class="face back" id="back"></div></div>
+      <div class="flipbar"><button type="button" class="ghost" id="girar">Ver el otro lado</button></div>
+      <p class="note">Vista de referencia. El tono real puede variar un poco.</p>
+    </div>
+    <form class="panel" id="f-placa" autocomplete="off">
+      <h2 id="h-placa">Arma la placa <span data-de="de tu mascota">de tu mascota</span></h2>
+      <p class="price"><b>$6</b> cada una, con argolla incluida. Desde 3 placas, el envío es gratis.</p>
+      <label class="fld"><span>Nombre</span><input id="p-nombre" maxlength="12" placeholder="Ej.: Luna" required></label>
+      <div class="pair"><label class="fld"><span>Teléfono 1</span><input id="p-t1" inputmode="tel" maxlength="13" placeholder="0990000000" required></label><label class="fld"><span>Teléfono 2 (opcional)</span><input id="p-t2" inputmode="tel" maxlength="13" placeholder="0980000000"></label></div>
+      <fieldset><legend>Color de la placa: <b id="n-c1"></b></legend><div class="sw" id="sw-c1"></div></fieldset>
+      <fieldset><legend>Color de las letras: <b id="n-c2"></b></legend><div class="sw" id="sw-c2"></div></fieldset>
+      <p class="warn" id="p-warn" hidden>Con colores tan parecidos el nombre se lee menos. Prueba con más contraste.</p>
+      <fieldset><legend>Tamaño</legend><div class="opts" id="p-size">
+        <label><input type="radio" name="ps" value="Pequeña"><span><b>Pequeña</b>4,2 x 2,4 cm</span></label>
+        <label><input type="radio" name="ps" value="Mediana" checked><span><b>Mediana</b>5 x 2,7 cm</span></label>
+        <label><input type="radio" name="ps" value="Grande"><span><b>Grande</b>5,5 x 3,2 cm</span></label></div></fieldset>
+      <div class="buy"><span class="qty"><button type="button" data-q="-1" aria-label="Quitar una">-</button><output id="p-q">1</output><button type="button" data-q="1" aria-label="Agregar una">+</button></span><button class="btn" type="submit">Agregar al pedido, <span id="p-tot">$6</span></button></div>
+      <p class="ok" id="p-ok" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="pets" id="mascotas" hidden aria-labelledby="h-pets"><div class="wrap"><h2 id="h-pets">Placas que ya hicimos</h2><div class="grid" id="fotos"></div><p><a class="lnk" href="https://www.instagram.com/space.store.ec/" target="_blank" rel="noopener">Ver más en Instagram</a></p></div></section>
+<section class="anat" aria-labelledby="h-anat">
+  <div class="wrap">
+    <h2 id="h-anat">Pequeña, pero pensada en cada detalle</h2>
+    <div class="map">
+      <div class="big" id="big" aria-hidden="true"></div>
+      <svg class="lines" viewBox="0 0 1000 420" aria-hidden="true"><path pathLength="1" d="M250 80H340L400 160"/><path pathLength="1" d="M750 80H680L560 190"/><path pathLength="1" d="M250 340H320L380 280"/><path pathLength="1" d="M750 340H700L655 290"/></svg>
+      <div class="pt a"><h3>Liviana</h3><p>Está impresa en PLA, un plástico ligero. Sin el golpeteo de una chapa de metal.</p></div>
+      <div class="pt b"><h3>Letras con relieve</h3><p>El nombre es parte de la placa. No es tinta ni un adhesivo.</p></div>
+      <div class="pt c"><h3>Dos teléfonos atrás</h3><p>Si uno no contesta, queda el otro.</p></div>
+      <div class="pt d"><h3>Su huellita</h3><p>El detalle que llevan todas nuestras placas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bowl" id="cuenco" aria-labelledby="h-cuenco">
+  <div class="wrap two rev">
+    <form class="panel dark" id="f-cuenco" autocomplete="off">
+      <h2 id="h-cuenco">El cuenco <span data-de="de tu mascota">de tu mascota</span></h2>
+      <p>Con su nombre, su huella grabada y un plato de acero que va dentro.</p>
+      <label class="fld"><span>Nombre</span><input id="c-nombre" maxlength="10" placeholder="Ej.: Luna" required></label>
+      <fieldset><legend>Colores</legend><div class="opts duo"><label><input type="radio" name="cn" value="1"><span><b>Un color</b></span></label><label><input type="radio" name="cn" value="2" checked><span><b>Dos colores</b></span></label></div></fieldset>
+      <fieldset><legend>Cuerpo: <b id="n-b1"></b></legend><div class="sw" id="sw-b1"></div></fieldset>
+      <fieldset id="fs-b2"><legend>Base y nombre: <b id="n-b2"></b></legend><div class="sw" id="sw-b2"></div></fieldset>
+      <fieldset><legend>Tamaño</legend><div class="opts" id="c-size">
+        <label><input type="radio" name="cs" value="Pequeño"><span><b>Pequeño</b>$16</span></label>
+        <label><input type="radio" name="cs" value="Mediano" checked><span><b>Mediano</b>$20</span></label>
+        <label><input type="radio" name="cs" value="Grande"><span><b>Grande</b>$25</span></label></div></fieldset>
+      <p>El mediano mide 22 cm de ancho y 12 cm de alto.</p>
+      <button class="btn wide" type="submit">Agregar al pedido, <span id="c-tot">$20</span></button>
+      <p class="ok" id="c-ok" role="status"></p>
+    </form>
+    <div class="view"><canvas id="visor" tabindex="0" role="img" aria-label="Vista 3D del cuenco. Usa las flechas para girarlo."></canvas><p class="note">Arrastra para girarlo. Es nuestro diseño real en 3D.</p></div>
+  </div>
+</section>
+
+
+<section class="ship" id="envios" aria-labelledby="h-env">
+  <div class="wrap">
+    <div class="shiphead"><h2 id="h-env">Del taller a tu puerta, en todo Ecuador</h2><p class="fee"><b>$5</b><span>de envío por Servientrega.<br>Gratis si llevas 3 placas o más,<br>aunque sumes un cuenco.</span></p></div>
+    <ol class="route"><li><b>Armas tu pedido</b><span>Eliges aquí y nos llega por WhatsApp.</span></li><li><b>Lo fabricamos</b><span>Un día laborable después de tu pago.</span></li><li><b>Viaja a tu casa</b><span>Servientrega lo lleva. El tiempo depende de tu ciudad.</span></li></ol>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="h-faq"><div class="wrap narrow"><h2 id="h-faq">Antes de pedir</h2>
+  <details><summary>¿Qué tamaño de placa le queda?</summary><p>La pequeña (4,2 x 2,4 cm) es para razas pequeñas, la mediana (5 x 2,7 cm) para medianas y la grande (5,5 x 3,2 cm) para grandes.</p></details>
+  <details><summary>¿El nombre se borra?</summary><p>No es tinta. Las letras se imprimen en relieve, con su propio color, y forman parte de la placa.</p></details>
+  <details><summary>¿Viene con argolla?</summary><p>Sí. Cada placa incluye una argolla de 2,5 cm para colgarla del collar.</p></details>
+  <details><summary>¿Cuánto cuesta el envío?</summary><p>Cuesta $5 a todo Ecuador por Servientrega. Con 3 placas o más, el envío de todo tu pedido es gratis, incluso si agregas un cuenco. Un cuenco solo paga los $5.</p></details>
+  <details><summary>¿Hace ruido al caminar?</summary><p>La placa es de plástico PLA, así que no suena como dos piezas de metal chocando.</p></details>
+  <details><summary>¿Cómo la cuido?</summary><p>Límpiala con agua fría y un paño. El PLA se ablanda con el calor fuerte: no uses agua caliente ni la dejes en un auto al sol.</p></details>
+  <details><summary>¿El cuenco viene con el plato?</summary><p>Sí. Incluye el plato de acero, que va en la parte de arriba.</p></details>
+  <details><summary>¿Cómo pago?</summary><p>Coordinamos el pago por WhatsApp. Hacemos cada pedido a medida, así que empezamos a fabricarlo cuando recibimos el pago.</p></details>
+</div></section>
+
+<section class="order" id="pedido" aria-labelledby="h-ped">
+  <div class="wrap two">
+    <div><h2 id="h-ped">Tu pedido</h2><ul class="cart" id="cart"></ul><p class="empty" id="empty">Aún está vacío. <a class="lnk" href="#placa">Arma su placa</a></p><dl class="sum" id="sum" hidden><div><dt>Productos</dt><dd id="s-sub"></dd></div><div><dt>Envío</dt><dd id="s-env"></dd></div><div class="t"><dt>Total</dt><dd id="s-tot"></dd></div></dl><p class="note" id="s-tip"></p></div>
+    <form class="panel" id="f-pedido">
+      <label class="fld"><span>Tu nombre</span><input id="o-n" autocomplete="name" required></label>
+      <label class="fld"><span>Ciudad</span><input id="o-c" autocomplete="address-level2" required></label>
+      <label class="fld"><span>Dirección y referencia</span><input id="o-d" autocomplete="street-address" required></label>
+      <label class="fld"><span>Notas (opcional)</span><textarea id="o-x" rows="2"></textarea></label>
+      <button class="btn wide" type="submit">Enviar pedido por WhatsApp</button>
+      <p class="ok" id="o-ok" role="status">Se abre WhatsApp con tu pedido escrito. Pulsa enviar y coordinamos el pago por ahí.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap foot"><img src="assets/logo-oscuro.svg" alt="Space Store" width="275" height="84"><p>Productos personalizados para mascotas, hechos con impresión 3D en Latacunga, Ecuador.</p><p class="fl"><a href="https://wa.me/593992956456" target="_blank" rel="noopener">WhatsApp 099 295 6456</a><a href="https://www.instagram.com/space.store.ec/" target="_blank" rel="noopener">Instagram @space.store.ec</a></p></div></footer>
+<script src="assets/cuenco.js" defer></script>
+<script src="assets/cuenco-visor.js" defer></script>
+<script src="assets/tienda.js" defer></script>
+</body>
+</html>
